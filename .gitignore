@@ -1,0 +1,3 @@
+.DS_Store
+cloudflare-download-log/.wrangler/
+cloudflare-download-log/wrangler.toml

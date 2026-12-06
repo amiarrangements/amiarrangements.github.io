@@ -8,6 +8,8 @@ Public audience figures displayed in the hero are rounded snapshots of YouTube a
 
 To add a new piece, copy an existing object in `data/scores.json`, change its title and metadata, add its thumbnail to `assets/images/`, and put its PDF in `scores/`.
 
+Every download button opens the click-through Sheet Music License in `license.html`. Optional Cloudflare Worker + D1 logging infrastructure is in `cloudflare-download-log/`; server-side logging remains disabled until its deployed `/events` URL is added to `assets/config.js`.
+
 ## Preview locally
 
 From this directory, run:

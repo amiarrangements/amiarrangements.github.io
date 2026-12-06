@@ -1,0 +1,11 @@
+name = "ami-sheet-music-download-log"
+main = "src/index.js"
+compatibility_date = "2026-12-06"
+
+[vars]
+ALLOWED_ORIGIN = "https://amiarrangements.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ami-sheet-music-download-log"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

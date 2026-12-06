@@ -13,6 +13,7 @@
     <title>Ami Arrangements — Piano Sheet Music</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/styles.css">
+    <script src="assets/config.js"></script>
     <script src="assets/app.js" defer></script>
   </head>
   <body>
@@ -88,7 +89,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow"><span></span> The sheet music library</p>
-              <h2>Find your next piece.</h2>
+              <h2>Find your next favorite piece.</h2>
             </div>
             <p>Piano arrangements featured on Ami’s channels, collected in one place for listeners and pianists.</p>
           </div>
@@ -175,10 +176,35 @@
           <a href="https://space.bilibili.com/26817270?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer">Bilibili</a>
           <a href="#scores">Sheet Music</a>
           <a href="mailto:amilovesmusiccc@gmail.com">Email</a>
+          <a href="license.html">License</a>
         </div>
         <p class="copyright">© <span data-year></span> Ami Arrangements. Original compositions remain the property of their respective rights holders.</p>
       </div>
     </footer>
+
+    <dialog class="license-dialog" data-license-dialog aria-labelledby="license-dialog-title">
+      <form class="license-dialog-card" method="dialog">
+        <button class="dialog-close" type="submit" value="cancel" aria-label="Close license agreement">×</button>
+        <p class="eyebrow"><span></span> Before you download</p>
+        <h2 id="license-dialog-title">Please agree to the sheet music license.</h2>
+        <p class="license-piece" data-license-piece></p>
+        <ul class="license-summary">
+          <li>Non-commercial use only.</li>
+          <li>Give “Ami Arrangements” explicit credit and link to the YouTube channel every time you share your use publicly.</li>
+          <li>Do not sell, re-upload, redistribute, or remove attribution from the PDF.</li>
+        </ul>
+        <a class="license-full-link" href="license.html" target="_blank" rel="noopener noreferrer">Read the full license <span aria-hidden="true">↗</span></a>
+        <label class="license-consent">
+          <input type="checkbox" data-license-consent>
+          <span>I have read and agree to the Sheet Music License.</span>
+        </label>
+        <p class="license-status" data-license-status hidden></p>
+        <div class="license-dialog-actions">
+          <button class="button dialog-cancel" type="submit" value="cancel">Cancel</button>
+          <button class="button button-primary" type="button" data-license-accept disabled>Agree &amp; Download</button>
+        </div>
+      </form>
+    </dialog>
 
     <template id="score-card-template">
       <article class="score-card">
