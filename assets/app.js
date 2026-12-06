@@ -14,6 +14,13 @@ function normalize(value = "") {
   return value.toLowerCase().normalize("NFKD");
 }
 
+function formatViews(value) {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
 function renderScores() {
   const visible = state.scores.filter((score) => {
     const matchesFilter = state.filter === "all" || score.status === state.filter;
@@ -39,6 +46,9 @@ function renderScores() {
     watchLink.href = score.youtube;
     card.querySelector("[data-card-artist]").textContent = score.artist;
     card.querySelector("[data-card-year]").textContent = score.year;
+    const views = card.querySelector("[data-card-views]");
+    views.textContent = `${formatViews(score.views)} views`;
+    views.title = `${new Intl.NumberFormat("en").format(score.views)} YouTube views`;
     card.querySelector("[data-card-title]").textContent = score.title;
     card.querySelector("[data-card-note]").textContent = score.note || "Piano arrangement by Ami";
 
