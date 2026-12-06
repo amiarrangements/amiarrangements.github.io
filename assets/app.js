@@ -63,7 +63,6 @@ async function loadScores() {
     const response = await fetch("data/scores.json");
     if (!response.ok) throw new Error(`Could not load scores (${response.status})`);
     state.scores = await response.json();
-    document.querySelector("[data-score-count]").textContent = state.scores.length;
     renderScores();
   } catch (error) {
     console.error(error);

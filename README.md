@@ -2,6 +2,8 @@
 
 Static website for the Ami Arrangements piano score library.
 
+Public audience figures displayed in the hero are rounded snapshots of YouTube and Bilibili totals. Update the values and date in `index.html` when refreshing them.
+
 ## Add a score
 
 1. Put the PDF in `scores/` using a lowercase filename, for example `spring-day-v1.0.pdf`.
