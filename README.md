@@ -4,20 +4,9 @@ Static website for the Ami Arrangements piano score library.
 
 Public audience figures displayed in the hero are rounded snapshots of YouTube and Bilibili totals. Update the values and date in `index.html` when refreshing them.
 
-## Add a score
+## Add a piece
 
-1. Put the PDF in `scores/` using a lowercase filename, for example `spring-day-v1.0.pdf`.
-2. Open `data/scores.json` and update the matching entry:
-
-```json
-"status": "available",
-"pdf": "scores/spring-day-v1.0.pdf",
-"version": "1.0"
-```
-
-3. Commit and push the change. The download button will appear automatically.
-
-To add a new piece, copy an existing object in `data/scores.json` and change its fields. Valid `status` values are `available` and `coming-soon`.
+To add a new piece, copy an existing object in `data/scores.json`, change its title and metadata, and add its thumbnail to `assets/images/`.
 
 ## Preview locally
 

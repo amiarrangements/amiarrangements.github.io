@@ -1,14 +1,12 @@
 const state = {
   scores: [],
   query: "",
-  filter: "all",
 };
 
 const grid = document.querySelector("[data-score-grid]");
 const template = document.querySelector("#score-card-template");
 const noResults = document.querySelector("[data-no-results]");
 const searchInput = document.querySelector("[data-search]");
-const filterButtons = [...document.querySelectorAll("[data-filter]")];
 
 function normalize(value = "") {
   return value.toLowerCase().normalize("NFKD");
@@ -23,9 +21,8 @@ function formatViews(value) {
 
 function renderScores() {
   const visible = state.scores.filter((score) => {
-    const matchesFilter = state.filter === "all" || score.status === state.filter;
     const haystack = normalize([score.title, score.artist, score.note, score.year].join(" "));
-    return matchesFilter && haystack.includes(normalize(state.query));
+    return haystack.includes(normalize(state.query));
   });
 
   grid.replaceChildren();
@@ -33,12 +30,9 @@ function renderScores() {
 
   visible.forEach((score) => {
     const card = template.content.cloneNode(true);
-    const isAvailable = score.status === "available" && Boolean(score.pdf);
     const image = card.querySelector("[data-card-image]");
     const videoLink = card.querySelector("[data-card-video]");
     const watchLink = card.querySelector("[data-card-watch]");
-    const downloadLink = card.querySelector("[data-card-download]");
-    const badge = card.querySelector("[data-card-badge]");
 
     image.src = score.image;
     image.alt = `${score.title} piano cover thumbnail`;
@@ -51,18 +45,6 @@ function renderScores() {
     views.title = `${new Intl.NumberFormat("en").format(score.views)} YouTube views`;
     card.querySelector("[data-card-title]").textContent = score.title;
     card.querySelector("[data-card-note]").textContent = score.note || "Piano arrangement by Ami";
-
-    if (isAvailable) {
-      badge.textContent = `PDF · v${score.version || "1.0"}`;
-      badge.classList.add("available");
-      downloadLink.href = score.pdf;
-      downloadLink.setAttribute("download", "");
-    } else {
-      badge.textContent = "Score coming soon";
-      downloadLink.setAttribute("aria-disabled", "true");
-      downloadLink.setAttribute("tabindex", "-1");
-      card.querySelector("[data-download-label]").textContent = "Score coming soon";
-    }
 
     grid.append(card);
   });
@@ -83,14 +65,6 @@ async function loadScores() {
 searchInput.addEventListener("input", (event) => {
   state.query = event.target.value;
   renderScores();
-});
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    state.filter = button.dataset.filter;
-    filterButtons.forEach((item) => item.classList.toggle("is-active", item === button));
-    renderScores();
-  });
 });
 
 const header = document.querySelector("[data-header]");
