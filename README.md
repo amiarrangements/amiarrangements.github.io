@@ -1,12 +1,12 @@
 # Ami Arrangements
 
-Static website for the Ami Arrangements piano score library.
+Static website for the Ami Arrangements piano sheet music library.
 
 Public audience figures displayed in the hero are rounded snapshots of YouTube and Bilibili totals. Update the values and date in `index.html` when refreshing them.
 
 ## Add a piece
 
-To add a new piece, copy an existing object in `data/scores.json`, change its title and metadata, and add its thumbnail to `assets/images/`.
+To add a new piece, copy an existing object in `data/scores.json`, change its title and metadata, add its thumbnail to `assets/images/`, and put its PDF in `scores/`.
 
 ## Preview locally
 

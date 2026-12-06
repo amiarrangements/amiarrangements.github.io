@@ -32,11 +32,14 @@ function renderScores() {
     const card = template.content.cloneNode(true);
     const image = card.querySelector("[data-card-image]");
     const videoLink = card.querySelector("[data-card-video]");
+    const downloadLink = card.querySelector("[data-card-download]");
     const watchLink = card.querySelector("[data-card-watch]");
 
     image.src = score.image;
     image.alt = `${score.title} piano cover thumbnail`;
     videoLink.href = score.youtube;
+    downloadLink.href = score.pdf;
+    downloadLink.setAttribute("aria-label", `Download sheet music for ${score.title} as a PDF`);
     watchLink.href = score.youtube;
     card.querySelector("[data-card-artist]").textContent = score.artist;
     card.querySelector("[data-card-year]").textContent = score.year;
@@ -58,7 +61,7 @@ async function loadScores() {
     renderScores();
   } catch (error) {
     console.error(error);
-    grid.innerHTML = '<p class="loading-card">The score list could not be loaded. Please refresh the page.</p>';
+    grid.innerHTML = '<p class="loading-card">The sheet music list could not be loaded. Please refresh the page.</p>';
   }
 }
 
