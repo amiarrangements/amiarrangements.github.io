@@ -37,7 +37,7 @@ View recent records with:
 npx wrangler d1 execute ami-sheet-music-download-log --remote --command="SELECT event_type, piece, file_name, license_version, occurred_at, receipt_id FROM download_events ORDER BY occurred_at DESC LIMIT 100"
 ```
 
-The public `GET /counts` endpoint returns only the aggregate `download_started` count for each PDF. The website loads it on page load, refreshes it once a minute, and updates the visible count after a successful download event. Individual event records are never exposed publicly.
+The public `GET /counts` endpoint returns the display baseline plus the aggregate `download_started` count for each PDF. The website loads it on page load, refreshes it once a minute, and updates the visible count after a successful download event. Individual event records are never exposed publicly. Baselines live in `download_count_baselines`, separately from genuine events, so the event log remains accurate and auditable.
 
 ## Important limitation
 

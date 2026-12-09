@@ -39,9 +39,16 @@ export default {
       }
 
       const result = await env.DB.prepare(
-        `SELECT file_name, COUNT(*) AS download_count
-         FROM download_events
-         WHERE event_type = 'download_started'
+        `SELECT file_name, SUM(download_count) AS download_count
+         FROM (
+           SELECT file_name, COUNT(*) AS download_count
+           FROM download_events
+           WHERE event_type = 'download_started'
+           GROUP BY file_name
+           UNION ALL
+           SELECT file_name, baseline_count AS download_count
+           FROM download_count_baselines
+         )
          GROUP BY file_name
          ORDER BY file_name`
       ).all();

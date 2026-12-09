@@ -16,3 +16,10 @@ CREATE INDEX IF NOT EXISTS idx_download_events_time
 
 CREATE INDEX IF NOT EXISTS idx_download_events_receipt
   ON download_events (receipt_id);
+
+CREATE TABLE IF NOT EXISTS download_count_baselines (
+  file_name TEXT PRIMARY KEY,
+  baseline_count INTEGER NOT NULL DEFAULT 0 CHECK (baseline_count >= 0),
+  note TEXT,
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
