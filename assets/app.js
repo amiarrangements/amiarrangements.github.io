@@ -1,6 +1,8 @@
 const state = {
   scores: [],
   query: "",
+  downloadCounts: {},
+  downloadCountsLoaded: false,
 };
 
 const grid = document.querySelector("[data-score-grid]");
@@ -24,6 +26,45 @@ function formatViews(value) {
     notation: "compact",
     maximumFractionDigits: 1,
   }).format(value);
+}
+
+function getFileName(path) {
+  return decodeURIComponent(new URL(path, window.location.href).pathname.split("/").pop());
+}
+
+function formatDownloadCount(value) {
+  return new Intl.NumberFormat("en").format(value);
+}
+
+function updateDownloadCountElements() {
+  grid.querySelectorAll("[data-card-download-stat]").forEach((stat) => {
+    const count = state.downloadCounts[stat.dataset.fileName] || 0;
+    stat.querySelector("[data-card-download-count]").textContent = formatDownloadCount(count);
+    stat.querySelector("[data-card-download-label]").textContent = count === 1 ? "download" : "downloads";
+    stat.hidden = !state.downloadCountsLoaded;
+  });
+}
+
+async function loadDownloadCounts() {
+  const endpoint = window.AMI_CONFIG?.downloadCountsEndpoint?.trim();
+  if (!endpoint) return;
+
+  try {
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error(`Could not load download counts (${response.status})`);
+    const data = await response.json();
+    state.downloadCounts = data.counts || {};
+    state.downloadCountsLoaded = true;
+    updateDownloadCountElements();
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function incrementDownloadCount(fileName) {
+  state.downloadCounts[fileName] = (state.downloadCounts[fileName] || 0) + 1;
+  state.downloadCountsLoaded = true;
+  updateDownloadCountElements();
 }
 
 function getSessionId() {
@@ -95,13 +136,16 @@ function renderScores() {
     const image = card.querySelector("[data-card-image]");
     const videoLink = card.querySelector("[data-card-video]");
     const downloadLink = card.querySelector("[data-card-download]");
+    const downloadStat = card.querySelector("[data-card-download-stat]");
     const watchLink = card.querySelector("[data-card-watch]");
+    const fileName = getFileName(score.pdf);
 
     image.src = score.image;
     image.alt = `${score.title} piano cover thumbnail`;
     videoLink.href = score.youtube;
     downloadLink.href = score.pdf;
     downloadLink.dataset.pieceTitle = score.title;
+    downloadStat.dataset.fileName = fileName;
     downloadLink.setAttribute("aria-label", `Download sheet music for ${score.title} as a PDF`);
     watchLink.href = score.youtube;
     card.querySelector("[data-card-artist]").textContent = score.artist;
@@ -114,6 +158,8 @@ function renderScores() {
 
     grid.append(card);
   });
+
+  updateDownloadCountElements();
 }
 
 async function loadScores() {
@@ -122,6 +168,7 @@ async function loadScores() {
     if (!response.ok) throw new Error(`Could not load scores (${response.status})`);
     state.scores = await response.json();
     renderScores();
+    loadDownloadCounts();
   } catch (error) {
     console.error(error);
     grid.innerHTML = '<p class="loading-card">The sheet music list could not be loaded. Please refresh the page.</p>';
@@ -152,9 +199,12 @@ licenseAccept.addEventListener("click", async () => {
   licenseStatus.textContent = "Preparing your download…";
 
   try {
+    const downloadedFileName = pendingDownload.fileName;
     const acceptance = await recordDownloadEvent("license_accepted");
     startDownload();
-    recordDownloadEvent("download_started", acceptance.receiptId || "").catch(console.error);
+    recordDownloadEvent("download_started", acceptance.receiptId || "")
+      .then(() => incrementDownloadCount(downloadedFileName))
+      .catch(console.error);
     licenseDialog.close("accepted");
   } catch (error) {
     console.error(error);
@@ -190,3 +240,4 @@ window.addEventListener("keydown", (event) => { if (event.key === "Escape") setM
 
 document.querySelector("[data-year]").textContent = new Date().getFullYear();
 loadScores();
+window.setInterval(loadDownloadCounts, 60_000);

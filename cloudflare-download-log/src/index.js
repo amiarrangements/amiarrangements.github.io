@@ -4,7 +4,7 @@ function corsHeaders(origin, allowedOrigin) {
   return {
     "Access-Control-Allow-Origin": origin === allowedOrigin ? origin : allowedOrigin,
     "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -31,6 +31,28 @@ export default {
     if (request.method === "OPTIONS") {
       if (origin !== allowedOrigin) return new Response(null, { status: 403 });
       return new Response(null, { status: 204, headers });
+    }
+
+    if (url.pathname === "/counts" && request.method === "GET") {
+      if (origin && origin !== allowedOrigin) {
+        return json({ error: "Origin not allowed" }, 403, headers);
+      }
+
+      const result = await env.DB.prepare(
+        `SELECT file_name, COUNT(*) AS download_count
+         FROM download_events
+         WHERE event_type = 'download_started'
+         GROUP BY file_name
+         ORDER BY file_name`
+      ).all();
+      const counts = Object.fromEntries(
+        result.results.map((row) => [row.file_name, Number(row.download_count)])
+      );
+      return json(
+        { counts, updatedAt: new Date().toISOString() },
+        200,
+        { ...headers, "Cache-Control": "public, max-age=30, stale-while-revalidate=30" }
+      );
     }
 
     if (url.pathname !== "/events" || request.method !== "POST") {

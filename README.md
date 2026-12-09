@@ -10,6 +10,8 @@ To add a new piece, copy an existing object in `data/scores.json`, change its ti
 
 Every download button opens the click-through Sheet Music License in `license.html`. Optional Cloudflare Worker + D1 logging infrastructure is in `cloudflare-download-log/`; server-side logging remains disabled until its deployed `/events` URL is added to `assets/config.js`.
 
+Each score card can show its near-real-time download total from the Worker's public aggregate `/counts` endpoint. The total counts successful `download_started` events, refreshes once a minute, and does not expose individual download records.
+
 ## Preview locally
 
 From this directory, run:

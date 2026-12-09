@@ -424,6 +424,19 @@ h1 em {
   font-size: 9px;
   letter-spacing: .08em;
 }
+.score-secondary { display: flex; align-items: center; gap: 18px; }
+.download-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .015em;
+  white-space: nowrap;
+}
+.download-count[hidden] { display: none; }
+.download-count svg { width: 15px; height: 15px; fill: none; stroke: var(--rose); stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.download-count strong { color: var(--wine); font-size: 13px; font-variant-numeric: tabular-nums; }
 .watch-link { color: var(--muted); }
 .watch-link:hover { color: var(--wine); }
 .loading-card, .no-results { grid-column: 1 / -1; padding: 70px 20px; color: var(--muted); text-align: center; }
@@ -571,7 +584,7 @@ h1 em {
   .score-body h3 { font-size: 27px; }
   .score-actions { align-items: stretch; flex-direction: column; }
   .score-download { justify-content: center; }
-  .watch-link { align-self: flex-end; }
+  .score-secondary { justify-content: space-between; }
   .about-copy .about-lead { font-size: 20px; }
   .closing { padding: 75px 0; }
   .footer-inner { grid-template-columns: 1fr; }

@@ -37,6 +37,8 @@ View recent records with:
 npx wrangler d1 execute ami-sheet-music-download-log --remote --command="SELECT event_type, piece, file_name, license_version, occurred_at, receipt_id FROM download_events ORDER BY occurred_at DESC LIMIT 100"
 ```
 
+The public `GET /counts` endpoint returns only the aggregate `download_started` count for each PDF. The website loads it on page load, refreshes it once a minute, and updates the visible count after a successful download event. Individual event records are never exposed publicly.
+
 ## Important limitation
 
 The PDFs are public files in the GitHub Pages repository. This logger records normal website-button activity, but a visitor who knows a direct PDF URL can bypass the dialog. Guaranteed gated downloads require moving the PDFs to private storage such as Cloudflare R2 and serving short-lived download URLs from the Worker.
